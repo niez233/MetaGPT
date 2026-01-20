@@ -1,0 +1,38 @@
+dataset:
+  out_root: "./datasets_out"
+  hf_endpoint: null
+  dataset_id: "lmms-lab/MME"
+  split: "test"
+  limit: 200
+
+# 关键：全走 vLLM(OpenAI compatible)，不再使用 model: 本地 transformers
+# 三个 agent 可分别配置不同的 vLLM server / model
+agents:
+  observer:
+    base_url: "http://127.0.0.1:8001/v1"
+    api_key: "EMPTY"
+    model: "Qwen/Qwen3-VL-8B-Instruct"
+    timeout_s: 300
+
+  reasoner:
+    base_url: "http://127.0.0.1:8001/v1"
+    api_key: "EMPTY"
+    model: "Qwen/Qwen3-VL-8B-Instruct"
+    timeout_s: 300
+
+  verifier:
+    base_url: "http://127.0.0.1:8001/v1"
+    api_key: "EMPTY"
+    model: "Qwen/Qwen3-VL-8B-Instruct"
+    timeout_s: 300
+
+generation:
+  max_tokens: 800
+  temperature: 0.2
+  no_retry: false
+  retry_accept_policy: "never"   # always / never / if_better
+  use_observer: true                # true: Observer->Reasoner->Verifier ; false: skip observer
+
+# MME 非选择题/多为 yes-no，因此不需要 choice_extractor
+mme:
+  use_choice_extractor: false

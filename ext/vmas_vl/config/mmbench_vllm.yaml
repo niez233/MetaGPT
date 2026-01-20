@@ -1,0 +1,35 @@
+dataset:
+  out_root: "./datasets_out"
+  hf_endpoint: null
+  dataset_id: "HuggingFaceM4/MMBench_dev"
+  split: "train"
+  limit: 200
+
+agents:
+  observer:
+    base_url: "http://127.0.0.1:8001/v1"
+    api_key: "EMPTY"
+    model: "Qwen/Qwen3-VL-8B-Instruct"
+    timeout_s: 300
+
+  reasoner:
+    base_url: "http://127.0.0.1:8001/v1"
+    api_key: "EMPTY"
+    model: "Qwen/Qwen3-VL-8B-Instruct"
+    timeout_s: 300
+
+  verifier:
+    base_url: "http://127.0.0.1:8001/v1"
+    api_key: "EMPTY"
+    model: "Qwen/Qwen3-VL-8B-Instruct"
+    timeout_s: 300
+
+generation:
+  max_tokens: 800
+  temperature: 0.2
+  no_retry: false
+  retry_accept_policy: "never"   # always / never / if_better
+  use_observer: true                # true: Observer->Reasoner->Verifier ; false: skip observer
+
+mmbench:
+  use_choice_extractor: true

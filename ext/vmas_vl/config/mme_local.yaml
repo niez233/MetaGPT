@@ -1,0 +1,27 @@
+agents:
+  observer:
+    backend: hf
+    model_path: "/home/zheng/ViF/examples/base_model/Qwen3-VL-8B-Instruct"
+    device: "cuda:7"
+    torch_dtype: "bfloat16"
+    trust_remote_code: true
+    top_p: 0.9
+    json_only_hint: true
+
+  reasoner:
+    backend: hf
+    model_path: "/home/zheng/ViF/examples/base_model/Qwen3-VL-8B-Instruct"
+    device: "cuda:7"
+    torch_dtype: "bfloat16"
+    trust_remote_code: true
+    top_p: 0.9
+    json_only_hint: true
+
+  verifier:
+    backend: hf
+    model_path: "/home/zheng/ViF/examples/base_model/Qwen3-VL-8B-Instruct"
+    device: "cuda:7"
+    torch_dtype: "bfloat16"
+    trust_remote_code: true
+    top_p: 0.9
+    json_only_hint: true
